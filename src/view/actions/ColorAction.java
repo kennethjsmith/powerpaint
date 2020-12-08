@@ -45,10 +45,10 @@ public class ColorAction extends AbstractAction{
         super("Primary Color...");
         myPaintPanel = thePanel;
         putValue(MNEMONIC_KEY, KeyEvent.VK_P);
-        myColorSwatch = new ColorSwatch(myPaintPanel.getCurrentDrawColor());
-        putValue(SMALL_ICON, myColorSwatch);
-        myColorChooser = new JColorChooser(myPaintPanel.getCurrentDrawColor());
-        myColorChooser.setColor(myPaintPanel.getCurrentDrawColor());    
+        myColorSwatch = new ColorSwatch(myPaintPanel.getPrimaryColor());
+        //putValue(SMALL_ICON, myColorSwatch);
+        myColorChooser = new JColorChooser(myPaintPanel.getPrimaryColor());
+        myColorChooser.setColor(myPaintPanel.getPrimaryColor());    
     }
     
     @Override
@@ -59,7 +59,7 @@ public class ColorAction extends AbstractAction{
         final ActionListener onOkButtonClicked = (theActionEvent) -> {
             final Color newColor = myColorChooser.getColor();
             myColorSwatch.setColor(newColor);
-            myPaintPanel.setCurrentColor(newColor);
+            myPaintPanel.setPrimaryColor(newColor);
         };
         
     // Cancel action is null because we don't need any action to happen on Cancel
