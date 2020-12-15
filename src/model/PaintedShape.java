@@ -5,10 +5,14 @@ import java.awt.Color;
 import java.awt.Paint;
 import java.awt.Shape;
 import java.awt.Stroke;
+import java.io.Serializable;
 
-public class PaintedShape {
+public class PaintedShape implements Serializable {
     
-    // fields
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 4352774499551104845L;
     
     private Shape myShape;
     private Color myCurrentColor;
